@@ -36,11 +36,7 @@ const clients = [
   },
 ];
 const getTotalBalanceByGender = (users, gender) => {
-  let totalBalance = 0;
-  users.forEach((element) => {
-    if (element.gender === gender) totalBalance += element.balance;
-  });
-  return totalBalance;
+  return users.filter((arr) => arr.gender === gender).reduce((sum, n) => sum + n.balance, 0);
 };
 console.log(getTotalBalanceByGender(clients, 'male')); // 12053
 console.log(getTotalBalanceByGender(clients, 'female')); // 8863
